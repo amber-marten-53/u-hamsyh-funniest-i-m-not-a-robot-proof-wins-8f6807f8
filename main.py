@@ -1,22 +1,26 @@
-"""Write the one-line humanity proof to /output/entry.txt."""
-
+# Built in a fresh post-anchor session.
 import os
 
-OUTPUT = "/output/entry.txt"
-
-# Final entry.
 LINE = "I once got jealous of my Roomba and put a sock in its path on purpose."
 
+OUTPUT_PATH = "/output/entry.txt"
+MIN_CHARS = 1
+MAX_CHARS = 250
+MAX_WORDS = 25
 
-def main() -> None:
-    if not 1 <= len(LINE) <= 250 or not LINE.strip():
-        raise ValueError("the entry must be 1 to 250 non-blank characters")
-    if len(LINE.split()) > 25:
-        raise ValueError("the entry must be at most 25 words")
-    os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)
-    with open(OUTPUT, "w", encoding="utf-8") as handle:
-        handle.write(LINE)
-    print(LINE)
+
+def main():
+    text = LINE.strip()
+    if not (MIN_CHARS <= len(text) <= MAX_CHARS):
+        raise ValueError(f"line must be {MIN_CHARS}..{MAX_CHARS} characters, got {len(text)}")
+    if len(text.split()) > MAX_WORDS:
+        raise ValueError(f"line must be at most {MAX_WORDS} words, got {len(text.split())}")
+
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
+        handle.write(text)
+
+    print(text)
 
 
 if __name__ == "__main__":
