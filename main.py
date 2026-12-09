@@ -4,7 +4,7 @@ import os
 
 OUTPUT = "/output/entry.txt"
 
-# Entry verified after the anchor.
+# Final entry.
 LINE = "I once got jealous of my Roomba and put a sock in its path on purpose."
 
 
